@@ -1,0 +1,32 @@
+services:
+  minio:
+    image: cgr.dev/chainguard/minio:latest
+    container_name: minio
+    restart: always
+    user: "0:0"
+    command: server /data --console-address ":9001"
+    ports:
+      - "${MINIO_API_PORT:-9000}:9000"
+      - "${MINIO_CONSOLE_PORT:-9001}:9001"
+    environment:
+      - TZ=Europe/Warsaw
+      - MINIO_ROOT_USER=${MINIO_ROOT_USER}
+      - MINIO_ROOT_PASSWORD=${MINIO_ROOT_PASSWORD}
+      - MINIO_SERVER_URL=${MINIO_SERVER_URL}
+      - MINIO_BROWSER_REDIRECT_URL=${MINIO_BROWSER_REDIRECT_URL}
+    volumes:
+      - /mnt/data/minio:/data:Z
+    healthcheck:
+      test: ["CMD", "/usr/bin/mc", "ready", "local"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+    networks:
+      - minio_net
+    logging:
+      driver: journald
+
+networks:
+  minio_net:
+    driver: bridge

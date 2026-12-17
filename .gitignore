@@ -1,0 +1,16 @@
+.env
+*.tfvars
+*.secret
+*.token
+pve.yml
+terraform.tfstate.backup
+terraform.tfstate
+.terraform
+backend.tf
+.vscode
+.idea
+bandwidth-groups.json
+settings.json
+.ansible
+.ansible_vault_pass
+podman/monitoring/configs/alertmanager/alertmanager.yml

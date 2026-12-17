@@ -1,0 +1,47 @@
+services:
+  pihole:
+    container_name: pihole
+    image: docker.io/pihole/pihole:latest
+    hostname: nexus
+    environment:
+      - TZ=Europe/Warsaw
+      - FTLCONF_webserver_api_password=${PIHOLE_PASS}
+      - FTLCONF_webserver_api_enabled=true
+    volumes:
+      - ${PIHOLE_DATA}:/etc/pihole
+      - ${PIHOLE_DNSMASQ}:/etc/dnsmasq.d
+    ports:
+      - "${PIHOLE_TCP}"
+      - "${PIHOLE_UDP}"
+      - "8070:80/tcp"
+    healthcheck:
+      test: ["CMD", "pihole", "status"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    restart: always
+    logging:
+      driver: journald
+      options:
+        tag: "{{.Name}}"
+
+  unbound:
+    image: docker.io/mvance/unbound:latest
+    container_name: unbound
+    healthcheck:
+      test: ["CMD", "unbound-host", "-C", "/opt/unbound/etc/unbound/unbound.conf", "-4", "localhost"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    cap_add:
+      - MKNOD
+      - NET_ADMIN
+    restart: always
+    volumes:
+      - ${UNBOUND_CONFIG}:/opt/unbound/etc/unbound/unbound.conf:ro
+    logging:
+      driver: journald
+      options:
+        tag: "{{.Name}}"

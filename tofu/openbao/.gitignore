@@ -1,0 +1,31 @@
+# OpenTofu / Terraform local files
+.terraform/
+.tofu/
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+override.tofu
+override.tofu.json
+*_override.tofu
+*_override.tofu.json
+.terraform.lock.hcl
+
+# Secrets & local configuration
+terraform.tfvars
+tofu.auto.tfvars
+*.auto.tfvars
+*.secret
+*.token
+*.env
+
+# IDE & Editor files
+.idea/
+.vscode/
+*.swp
+*~

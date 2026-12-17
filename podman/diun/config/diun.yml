@@ -1,0 +1,9 @@
+watch:
+  all: true
+
+providers:
+  docker:
+    watchbydefault: true
+
+# Discord notifications are configured via DIUN_NOTIF_DISCORD_WEBHOOKURL env var
+# (stored in OpenBao: secret/personal/homelab-podman/diun)
